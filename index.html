@@ -1,0 +1,516 @@
+<!DOCTYPE html> 
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chá de Casa Nova - Pamela & Guilherme</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f3ef;
+      --card:#ffffff;
+      --primary:#6b8e7c;
+      --primary-dark:#5a7a6a;
+      --text:#2f2f2f;
+      --muted:#8a8a8a;
+      --border:#ececec;
+      --danger:#c0392b;
+      --danger-dark:#a93226;
+    }
+
+    *{box-sizing:border-box}
+
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+
+    .hero {
+      text-align: center;
+      padding: 70px 20px 50px;
+      background: linear-gradient(180deg,#ffffff, #f6f3ef);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .verse {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 56px;
+      margin: 10px 0 20px;
+      color:#3d3d3d;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      margin-bottom: 25px;
+      color: var(--muted);
+    }
+
+    .date { font-size: 26px; font-weight: 600; }
+
+    .info { margin-top: 6px; font-size: 16px; color: var(--muted); }
+
+    .section { padding: 50px 0; }
+
+    .section h2{
+      text-align:center;
+      margin-bottom:30px;
+      font-size:28px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap:16px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      border:1px solid var(--border);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      transition:0.2s;
+    }
+
+    .card:hover{ transform:translateY(-4px); }
+
+    .item-name{ font-size:16px; margin-bottom:6px; }
+
+    .badge{
+      display:inline-block;
+      font-size:12px;
+      padding:4px 10px;
+      border-radius:20px;
+      background:#eef3f0;
+      color:var(--primary-dark);
+      margin-bottom:10px;
+    }
+
+    .badge.taken {
+      background:#fdecea;
+      color: var(--danger);
+    }
+
+    .reservado-info {
+      font-size:12px;
+      color: var(--muted);
+      margin-bottom:10px;
+      min-height:18px;
+    }
+
+    .button {
+      padding: 10px;
+      border-radius: 10px;
+      border:none;
+      background: var(--primary);
+      color: #fff;
+      font-size:14px;
+      cursor:pointer;
+      transition:0.2s;
+      width: 100%;
+    }
+
+    .button:hover{ background: var(--primary-dark); }
+    .button:disabled{ background: #bdbdbd; cursor: not-allowed; }
+
+    .button-cancel {
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--danger);
+      background: transparent;
+      color: var(--danger);
+      font-size:13px;
+      cursor:pointer;
+      transition:0.2s;
+      width: 100%;
+      margin-top: 6px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .button-cancel:hover{
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .progress{
+      text-align:center;
+      margin-bottom:25px;
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.4);
+      z-index:100;
+      align-items:center;
+      justify-content:center;
+    }
+    .modal-overlay.active { display:flex; }
+
+    .modal {
+      background:#fff;
+      padding:28px;
+      border-radius:16px;
+      width:90%;
+      max-width:380px;
+      text-align:center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+
+    .modal h3 { margin-top:0; font-size:20px; }
+    .modal p { color:#8a8a8a; font-size:14px; margin: 6px 0 0; }
+
+    .modal input {
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #ccc;
+      margin:12px 0;
+      font-size:15px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .modal-error {
+      color: var(--danger);
+      font-size: 13px;
+      margin: 0 0 10px;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="verse">
+      "Com a sabedoria se edifica a casa, e com o entendimento ela se estabelece."<br>
+      Provérbios 24:3
+    </div>
+    <div class="names">Pamela & Guilherme</div>
+    <div class="subtitle">Nosso novo lar começa com você 💛</div>
+    <div class="date">Sábado, 16 de Maio</div>
+    <div class="info">Às 14:30</div>
+    <div class="info">Osasco - SP</div>
+  </section>
+
+  <section class="section container">
+    <h2>Lista de Presentes</h2>
+    <div class="progress" id="progress">Carregando...</div>
+    <div id="lista" class="grid"></div>
+  </section>
+
+  <section class="section container">
+    <h2>Confirme sua Presença</h2>
+    <div style="max-width:500px;margin:0 auto;background:#fff;padding:25px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,0.05);border:1px solid #ececec;">
+      <div id="rsvpForm">
+        <div style="margin-bottom:15px;text-align:left;">
+          <label>Seu nome</label><br>
+          <input type="text" id="nome" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;margin-top:6px;font-family:'Playfair Display',serif;">
+        </div>
+        <div style="margin-bottom:15px;text-align:left;">
+          <label>Você irá comparecer?</label><br>
+          <select id="presenca" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;margin-top:6px;font-family:'Playfair Display',serif;">
+            <option value="">Selecione</option>
+            <option value="Sim">Sim, estarei presente</option>
+            <option value="Não">Não poderei ir</option>
+          </select>
+        </div>
+        <button class="button" id="btnRsvp">Confirmar</button>
+      </div>
+      <p id="msgRsvp" style="margin-top:15px;color:#6b8e7c;display:none;text-align:center;">Presença confirmada com sucesso 💚</p>
+    </div>
+  </section>
+
+  <!-- Modal: reservar presente -->
+  <div class="modal-overlay" id="modalReservar">
+    <div class="modal">
+      <h3>Quem está reservando? 🎁</h3>
+      <p id="modalItemNome" style="font-weight:600;color:#3d3d3d;font-size:15px;"></p>
+      <input type="text" id="modalNome" placeholder="Seu nome completo">
+      <p class="modal-error" id="erroReservar"></p>
+      <button class="button" id="btnConfirmarReserva">Reservar presente</button>
+      <button onclick="fecharModal('modalReservar')" style="margin-top:10px;background:none;border:none;color:#8a8a8a;cursor:pointer;font-size:13px;">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Modal: cancelar reserva -->
+  <div class="modal-overlay" id="modalCancelar">
+    <div class="modal">
+      <h3>Cancelar reserva</h3>
+      <p id="modalCancelarItemNome" style="font-weight:600;color:#3d3d3d;font-size:15px;"></p>
+      <p>Informe seu nome para confirmar o cancelamento.</p>
+      <input type="text" id="modalNomeCancelar" placeholder="Seu nome completo">
+      <p class="modal-error" id="erroCancelar"></p>
+      <button class="button" id="btnConfirmarCancelamento" style="background:var(--danger);">Cancelar reserva</button>
+      <button onclick="fecharModal('modalCancelar')" style="margin-top:10px;background:none;border:none;color:#8a8a8a;cursor:pointer;font-size:13px;">Voltar</button>
+    </div>
+  </div>
+
+  <footer>Feito com carinho ✨</footer>
+
+  <script>
+    const API_BASE = '';
+
+    const presentes = [
+      "Panela","Jogo de panelas","Frigideira","Panela de pressão","Assadeira","Forma de bolo",
+      "Jogo de pratos","Jogo de copos","Jogo de taças","Talheres","Conjunto de facas","Tábua de corte",
+      "Escorredor de louça","Liquidificador","Cafeteira","Sanduicheira","Air fryer","Micro-ondas",
+      "Toalhas de banho","Toalhas de rosto","Lençóis","Edredom","Travesseiros","Cobertor",
+      "Tapete sala","Tapete banheiro","Cortinas","Varal","Balde","Vassoura","Rodo","Pá de lixo",
+      "Ferro de passar","Tábua de passar","Aspirador de pó","Lixeira cozinha","Lixeira banheiro",
+      "Organizadores","Cabides","Cesto de roupa","Kit temperos","Porta temperos","Potes herméticos",
+      "Garrafas térmicas","Jarra","Relógio de parede","Quadros decorativos","Velas decorativas",
+      "Plantas artificiais","Abajur"
+    ];
+
+    let reservasAtuais = {};
+    let itemPendente = null;
+
+    // ─── CARREGAR ──────────────────────────────────────────────────────────────
+    async function carregarReservas() {
+      try {
+        const res = await fetch(`${API_BASE}/api/presentes`);
+        reservasAtuais = await res.json();
+      } catch (e) {
+        console.error('Erro ao carregar presentes:', e);
+      }
+      renderizarLista();
+    }
+
+    // ─── RENDERIZAR ────────────────────────────────────────────────────────────
+    function renderizarLista() {
+      const lista = document.getElementById("lista");
+      lista.innerHTML = '';
+      const totalReservados = Object.keys(reservasAtuais).length;
+      document.getElementById("progress").innerText =
+        `${totalReservados} de ${presentes.length} itens já reservados`;
+
+      presentes.forEach(item => {
+        const quemReservou = reservasAtuais[item];
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const badge = document.createElement("span");
+        badge.className = "badge" + (quemReservou ? " taken" : "");
+        badge.innerText = quemReservou ? "Reservado ✓" : "Disponível";
+
+        const nomeEl = document.createElement("div");
+        nomeEl.className = "item-name";
+        nomeEl.innerText = item;
+
+        const info = document.createElement("div");
+        info.className = "reservado-info";
+        info.innerText = quemReservou ? `Por: ${quemReservou}` : '';
+
+        card.appendChild(badge);
+        card.appendChild(nomeEl);
+        card.appendChild(info);
+
+        if (quemReservou) {
+          const btnRes = document.createElement("button");
+          btnRes.className = "button";
+          btnRes.innerText = "Reservado";
+          btnRes.disabled = true;
+          card.appendChild(btnRes);
+
+          const btnCancel = document.createElement("button");
+          btnCancel.className = "button-cancel";
+          btnCancel.innerText = "Cancelar minha reserva";
+          btnCancel.onclick = () => abrirModalCancelar(item);
+          card.appendChild(btnCancel);
+        } else {
+          const btn = document.createElement("button");
+          btn.className = "button";
+          btn.innerText = "Presentear";
+          btn.onclick = () => abrirModalReservar(item);
+          card.appendChild(btn);
+        }
+
+        lista.appendChild(card);
+      });
+    }
+
+    // ─── MODAL RESERVAR ────────────────────────────────────────────────────────
+    function abrirModalReservar(item) {
+      itemPendente = item;
+      document.getElementById('modalItemNome').innerText = item;
+      document.getElementById('modalNome').value = '';
+      document.getElementById('erroReservar').style.display = 'none';
+      document.getElementById('modalReservar').classList.add('active');
+      setTimeout(() => document.getElementById('modalNome').focus(), 100);
+    }
+
+    document.getElementById('btnConfirmarReserva').addEventListener('click', async () => {
+      const nome = document.getElementById('modalNome').value.trim();
+      const erroEl = document.getElementById('erroReservar');
+
+      if (!nome) {
+        erroEl.innerText = 'Por favor, informe seu nome.';
+        erroEl.style.display = 'block';
+        return;
+      }
+
+      const btn = document.getElementById('btnConfirmarReserva');
+      btn.disabled = true;
+      btn.innerText = 'Reservando...';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/presentes`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ item: itemPendente, nome })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          reservasAtuais[itemPendente] = nome;
+          renderizarLista();
+          fecharModal('modalReservar');
+        } else {
+          erroEl.innerText = data.error === 'Já reservado'
+            ? 'Este presente já foi reservado por outra pessoa.'
+            : 'Erro ao reservar. Tente novamente.';
+          erroEl.style.display = 'block';
+          await carregarReservas();
+        }
+      } catch (e) {
+        erroEl.innerText = 'Erro de conexão com o servidor.';
+        erroEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Reservar presente';
+      }
+    });
+
+    // ─── MODAL CANCELAR ────────────────────────────────────────────────────────
+    function abrirModalCancelar(item) {
+      itemPendente = item;
+      document.getElementById('modalCancelarItemNome').innerText = item;
+      document.getElementById('modalNomeCancelar').value = '';
+      document.getElementById('erroCancelar').style.display = 'none';
+      document.getElementById('modalCancelar').classList.add('active');
+      setTimeout(() => document.getElementById('modalNomeCancelar').focus(), 100);
+    }
+
+    document.getElementById('btnConfirmarCancelamento').addEventListener('click', async () => {
+      const nome = document.getElementById('modalNomeCancelar').value.trim();
+      const erroEl = document.getElementById('erroCancelar');
+
+      if (!nome) {
+        erroEl.innerText = 'Por favor, informe seu nome.';
+        erroEl.style.display = 'block';
+        return;
+      }
+
+      const btn = document.getElementById('btnConfirmarCancelamento');
+      btn.disabled = true;
+      btn.innerText = 'Cancelando...';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/presentes`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ item: itemPendente, nome })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          delete reservasAtuais[itemPendente];
+          renderizarLista();
+          fecharModal('modalCancelar');
+        } else {
+          erroEl.innerText = data.error === 'Nome não confere'
+            ? 'Nome não confere com quem reservou. Verifique e tente novamente.'
+            : 'Erro ao cancelar. Tente novamente.';
+          erroEl.style.display = 'block';
+        }
+      } catch (e) {
+        erroEl.innerText = 'Erro de conexão com o servidor.';
+        erroEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Cancelar reserva';
+      }
+    });
+
+    // ─── FECHAR MODAL ──────────────────────────────────────────────────────────
+    function fecharModal(id) {
+      itemPendente = null;
+      document.getElementById(id).classList.remove('active');
+    }
+
+    ['modalReservar', 'modalCancelar'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target === document.getElementById(id)) fecharModal(id);
+      });
+    });
+
+    // ─── RSVP ──────────────────────────────────────────────────────────────────
+    document.getElementById('btnRsvp').addEventListener('click', async () => {
+      const nome = document.getElementById('nome').value.trim();
+      const presenca = document.getElementById('presenca').value;
+
+      if (!nome || !presenca) {
+        alert('Preencha seu nome e selecione uma opção.');
+        return;
+      }
+
+      const btn = document.getElementById('btnRsvp');
+      btn.disabled = true;
+      btn.innerText = 'Enviando...';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/rsvp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nome, presenca })
+        });
+
+        if (res.ok) {
+          document.getElementById('msgRsvp').style.display = 'block';
+          document.getElementById('nome').value = '';
+          document.getElementById('presenca').value = '';
+        } else {
+          alert('Erro ao confirmar presença. Tente novamente.');
+        }
+      } catch (e) {
+        alert('Erro de conexão com o servidor.');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Confirmar';
+      }
+    });
+
+    // ─── INIT ──────────────────────────────────────────────────────────────────
+    carregarReservas();
+  </script>
+
+</body>
+</html>
