@@ -1,516 +1,808 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chá de Casa Nova - Pamela & Guilherme</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <title>Lista de Presentes – Pamela & Guilherme</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg:#f6f3ef;
-      --card:#ffffff;
-      --primary:#6b8e7c;
-      --primary-dark:#5a7a6a;
-      --text:#2f2f2f;
-      --muted:#8a8a8a;
-      --border:#ececec;
-      --danger:#c0392b;
-      --danger-dark:#a93226;
+    :root {
+      --cream: #f5f0e8;
+      --cream-dark: #ede5d4;
+      --sage: #7a9478;
+      --sage-dark: #5c7359;
+      --sage-light: #a8bfa6;
+      --brown: #6b5744;
+      --brown-light: #9a8070;
+      --text: #3a3028;
+      --muted: #9a8e82;
+      --border: #d6c9b5;
+      --white: #fdfaf4;
     }
 
-    *{box-sizing:border-box}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
-      font-family: 'Playfair Display', serif;
-      background: var(--bg);
+      background-color: var(--cream);
       color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse at 0% 0%, rgba(122,148,120,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse at 100% 100%, rgba(107,87,68,0.06) 0%, transparent 60%);
     }
 
-    .container{max-width:1100px;margin:0 auto;padding:0 16px}
-
-    .hero {
+    /* ── HEADER ─────────────────────────────────────────────── */
+    .header {
       text-align: center;
-      padding: 70px 20px 50px;
-      background: linear-gradient(180deg,#ffffff, #f6f3ef);
+      padding: 56px 20px 40px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .header::before,
+    .header::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, transparent, var(--border), transparent);
+    }
+    .header::before { left: 40px; }
+    .header::after  { right: 40px; }
+
+    /* Folhagens SVG inline nos cantos */
+    .corner-leaves {
+      position: absolute;
+      width: 120px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .corner-leaves.tl { top: 0; left: 0; transform: rotate(0deg); }
+    .corner-leaves.tr { top: 0; right: 0; transform: scaleX(-1); }
+
+    .header-verse {
+      font-size: 13px;
+      font-style: italic;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+
+    .header-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 15px;
+      color: var(--sage-dark);
+      margin-bottom: 20px;
+      letter-spacing: 0.03em;
+    }
+
+    .divider-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px auto;
+      color: var(--sage);
+      font-size: 18px;
+    }
+    .divider-ornament::before,
+    .divider-ornament::after {
+      content: '';
+      flex: 1;
+      max-width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border));
+    }
+    .divider-ornament::after {
+      background: linear-gradient(to left, transparent, var(--border));
+    }
+
+    .header-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(44px, 8vw, 68px);
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .header-subtitle {
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+
+    .header-event {
+      font-size: 13px;
+      color: var(--brown-light);
+      letter-spacing: 0.1em;
+      font-style: italic;
+    }
+
+    /* ── INTRO ──────────────────────────────────────────────── */
+    .intro {
+      text-align: center;
+      padding: 40px 20px 10px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .intro-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(28px, 5vw, 40px);
+      color: var(--sage-dark);
+      margin-bottom: 12px;
+    }
+
+    .intro-text {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    /* ── FILTROS ─────────────────────────────────────────────── */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 28px 20px 0;
+    }
+
+    .filter-btn {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    /* ── PROGRESSO ───────────────────────────────────────────── */
+    .progress-wrap {
+      max-width: 420px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+
+    .progress-bar-bg {
+      height: 4px;
+      background: var(--cream-dark);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--sage-light), var(--sage-dark));
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+
+    /* ── GRID ────────────────────────────────────────────────── */
+    .grid-wrap {
+      max-width: 1100px;
+      margin: 32px auto 0;
+      padding: 0 20px 60px;
+    }
+
+    .category-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: var(--sage-dark);
+      margin: 36px 0 16px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
 
-    .verse {
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    /* ── CARD ────────────────────────────────────────────────── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 20px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--sage-light), transparent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 28px rgba(58,48,40,0.09);
+      transform: translateY(-2px);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card.reserved {
+      background: #f9f6f1;
+      opacity: 0.82;
+    }
+
+    .card-category-tag {
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    .card-name {
       font-size: 16px;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .card-by {
+      font-size: 12px;
       font-style: italic;
       color: var(--muted);
-      margin-bottom: 18px;
     }
 
-    .names {
-      font-family: 'Great Vibes', cursive;
-      font-size: 56px;
-      margin: 10px 0 20px;
-      color:#3d3d3d;
-    }
-
-    .subtitle {
-      font-size: 18px;
-      margin-bottom: 25px;
-      color: var(--muted);
-    }
-
-    .date { font-size: 26px; font-weight: 600; }
-
-    .info { margin-top: 6px; font-size: 16px; color: var(--muted); }
-
-    .section { padding: 50px 0; }
-
-    .section h2{
-      text-align:center;
-      margin-bottom:30px;
-      font-size:28px;
-    }
-
-    .grid{
-      display:grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap:16px;
-    }
-
-    .card {
-      background: var(--card);
-      padding: 18px;
-      border-radius: 16px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
-      border:1px solid var(--border);
-      display:flex;
-      flex-direction:column;
-      justify-content:space-between;
-      transition:0.2s;
-    }
-
-    .card:hover{ transform:translateY(-4px); }
-
-    .item-name{ font-size:16px; margin-bottom:6px; }
-
-    .badge{
-      display:inline-block;
-      font-size:12px;
-      padding:4px 10px;
-      border-radius:20px;
-      background:#eef3f0;
-      color:var(--primary-dark);
-      margin-bottom:10px;
-    }
-
-    .badge.taken {
-      background:#fdecea;
-      color: var(--danger);
-    }
-
-    .reservado-info {
-      font-size:12px;
-      color: var(--muted);
-      margin-bottom:10px;
-      min-height:18px;
-    }
-
-    .button {
-      padding: 10px;
-      border-radius: 10px;
-      border:none;
-      background: var(--primary);
-      color: #fff;
-      font-size:14px;
-      cursor:pointer;
-      transition:0.2s;
-      width: 100%;
-    }
-
-    .button:hover{ background: var(--primary-dark); }
-    .button:disabled{ background: #bdbdbd; cursor: not-allowed; }
-
-    .button-cancel {
-      padding: 8px;
-      border-radius: 10px;
-      border: 1px solid var(--danger);
+    .card-btn {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      border-radius: 3px;
+      border: 1px solid var(--sage);
       background: transparent;
-      color: var(--danger);
-      font-size:13px;
-      cursor:pointer;
-      transition:0.2s;
-      width: 100%;
-      margin-top: 6px;
-      font-family: 'Playfair Display', serif;
+      color: var(--sage-dark);
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
-    .button-cancel:hover{
-      background: var(--danger);
+    .card-btn:hover:not(:disabled) {
+      background: var(--sage);
       color: #fff;
     }
 
-    .progress{
-      text-align:center;
-      margin-bottom:25px;
-      font-size:14px;
-      color:var(--muted);
+    .card-btn.reserved-btn {
+      border-color: var(--border);
+      color: var(--muted);
+      cursor: default;
     }
 
-    /* Modal */
-    .modal-overlay {
-      display:none;
-      position:fixed;
-      inset:0;
-      background:rgba(0,0,0,0.4);
-      z-index:100;
-      align-items:center;
-      justify-content:center;
+    .card-btn-cancel {
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: none;
+      border: none;
+      color: #b08070;
+      cursor: pointer;
+      padding: 2px 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
-    .modal-overlay.active { display:flex; }
+
+    .card-btn-cancel:hover { color: #8a5040; }
+
+    /* ── MODAL ───────────────────────────────────────────────── */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(40,32,24,0.45);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(2px);
+    }
+
+    .overlay.active { display: flex; }
 
     .modal {
-      background:#fff;
-      padding:28px;
-      border-radius:16px;
-      width:90%;
-      max-width:380px;
-      text-align:center;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 36px 32px 28px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(40,32,24,0.18);
     }
 
-    .modal h3 { margin-top:0; font-size:20px; }
-    .modal p { color:#8a8a8a; font-size:14px; margin: 6px 0 0; }
+    .modal-ornament {
+      font-family: 'Great Vibes', cursive;
+      font-size: 22px;
+      color: var(--sage);
+      margin-bottom: 4px;
+    }
+
+    .modal h3 {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .modal-item {
+      font-size: 13px;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
 
     .modal input {
-      width:100%;
-      padding:10px;
-      border-radius:8px;
-      border:1px solid #ccc;
-      margin:12px 0;
-      font-size:15px;
-      font-family: 'Playfair Display', serif;
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 8px;
     }
+
+    .modal input:focus { border-color: var(--sage); }
 
     .modal-error {
-      color: var(--danger);
-      font-size: 13px;
-      margin: 0 0 10px;
+      font-size: 12px;
+      color: #b05040;
+      font-style: italic;
+      margin-bottom: 10px;
       display: none;
+      min-height: 16px;
     }
 
-    footer {
-      text-align: center;
-      padding: 30px;
-      font-size: 14px;
+    .modal-btn {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      width: 100%;
+      padding: 12px;
+      border-radius: 3px;
+      border: none;
+      background: var(--sage);
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-bottom: 10px;
+    }
+
+    .modal-btn:hover:not(:disabled) { background: var(--sage-dark); }
+    .modal-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .modal-btn.danger {
+      background: #b05040;
+    }
+    .modal-btn.danger:hover:not(:disabled) { background: #8a3828; }
+
+    .modal-close {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: none;
+      border: none;
       color: var(--muted);
+      cursor: pointer;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    .footer {
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .footer-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 22px;
+      color: var(--sage);
+      margin-bottom: 6px;
+    }
+
+    .footer-text {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      font-style: italic;
+    }
+
+    /* ── EMPTY STATE ─────────────────────────────────────────── */
+    .empty {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 16px;
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 480px) {
+      .header::before, .header::after { display: none; }
+      .corner-leaves { width: 80px; }
     }
   </style>
 </head>
 <body>
 
-  <section class="hero">
-    <div class="verse">
-      "Com a sabedoria se edifica a casa, e com o entendimento ela se estabelece."<br>
-      Provérbios 24:3
-    </div>
-    <div class="names">Pamela & Guilherme</div>
-    <div class="subtitle">Nosso novo lar começa com você 💛</div>
-    <div class="date">Sábado, 16 de Maio</div>
-    <div class="info">Às 14:30</div>
-    <div class="info">Osasco - SP</div>
-  </section>
+<!-- ── HEADER ────────────────────────────────────────────────── -->
+<header class="header">
+  <!-- Folhagens SVG -->
+  <svg class="corner-leaves tl" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g opacity="0.9">
+      <ellipse cx="20" cy="60" rx="8" ry="22" fill="#7a9478" transform="rotate(-30 20 60)"/>
+      <ellipse cx="35" cy="40" rx="6" ry="18" fill="#5c7359" transform="rotate(-50 35 40)"/>
+      <ellipse cx="50" cy="25" rx="5" ry="14" fill="#a8bfa6" transform="rotate(-70 50 25)"/>
+      <ellipse cx="15" cy="80" rx="7" ry="20" fill="#a8bfa6" transform="rotate(-15 15 80)"/>
+      <ellipse cx="60" cy="15" rx="4" ry="12" fill="#7a9478" transform="rotate(-80 60 15)"/>
+      <line x1="20" y1="60" x2="55" y2="20" stroke="#5c7359" stroke-width="1.2" opacity="0.5"/>
+      <line x1="15" y1="80" x2="45" y2="35" stroke="#7a9478" stroke-width="1" opacity="0.4"/>
+    </g>
+  </svg>
+  <svg class="corner-leaves tr" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g opacity="0.9">
+      <ellipse cx="20" cy="60" rx="8" ry="22" fill="#7a9478" transform="rotate(-30 20 60)"/>
+      <ellipse cx="35" cy="40" rx="6" ry="18" fill="#5c7359" transform="rotate(-50 35 40)"/>
+      <ellipse cx="50" cy="25" rx="5" ry="14" fill="#a8bfa6" transform="rotate(-70 50 25)"/>
+      <ellipse cx="15" cy="80" rx="7" ry="20" fill="#a8bfa6" transform="rotate(-15 15 80)"/>
+      <ellipse cx="60" cy="15" rx="4" ry="12" fill="#7a9478" transform="rotate(-80 60 15)"/>
+      <line x1="20" y1="60" x2="55" y2="20" stroke="#5c7359" stroke-width="1.2" opacity="0.5"/>
+    </g>
+  </svg>
 
-  <section class="section container">
-    <h2>Lista de Presentes</h2>
-    <div class="progress" id="progress">Carregando...</div>
-    <div id="lista" class="grid"></div>
-  </section>
+  <p class="header-verse">
+    "Com a sabedoria se edifica a casa, e com o entendimento ela se estabelece;"<br>
+    – Provérbios 24:3
+  </p>
 
-  <section class="section container">
-    <h2>Confirme sua Presença</h2>
-    <div style="max-width:500px;margin:0 auto;background:#fff;padding:25px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,0.05);border:1px solid #ececec;">
-      <div id="rsvpForm">
-        <div style="margin-bottom:15px;text-align:left;">
-          <label>Seu nome</label><br>
-          <input type="text" id="nome" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;margin-top:6px;font-family:'Playfair Display',serif;">
-        </div>
-        <div style="margin-bottom:15px;text-align:left;">
-          <label>Você irá comparecer?</label><br>
-          <select id="presenca" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;margin-top:6px;font-family:'Playfair Display',serif;">
-            <option value="">Selecione</option>
-            <option value="Sim">Sim, estarei presente</option>
-            <option value="Não">Não poderei ir</option>
-          </select>
-        </div>
-        <button class="button" id="btnRsvp">Confirmar</button>
-      </div>
-      <p id="msgRsvp" style="margin-top:15px;color:#6b8e7c;display:none;text-align:center;">Presença confirmada com sucesso 💚</p>
-    </div>
-  </section>
+  <div class="divider-ornament">✦</div>
 
-  <!-- Modal: reservar presente -->
-  <div class="modal-overlay" id="modalReservar">
-    <div class="modal">
-      <h3>Quem está reservando? 🎁</h3>
-      <p id="modalItemNome" style="font-weight:600;color:#3d3d3d;font-size:15px;"></p>
-      <input type="text" id="modalNome" placeholder="Seu nome completo">
-      <p class="modal-error" id="erroReservar"></p>
-      <button class="button" id="btnConfirmarReserva">Reservar presente</button>
-      <button onclick="fecharModal('modalReservar')" style="margin-top:10px;background:none;border:none;color:#8a8a8a;cursor:pointer;font-size:13px;">Cancelar</button>
-    </div>
+  <p class="header-script">Mais do que uma casa, um lar separado para Deus</p>
+
+  <div class="header-names">Pamela &amp; Guilherme</div>
+
+  <p class="header-subtitle">Lista de Presentes</p>
+  <p class="header-event">Sábado, 16 de Maio · Às 14:30 · AD. Espírito Santo, Osasco</p>
+</header>
+
+<!-- ── INTRO ──────────────────────────────────────────────────── -->
+<div class="intro">
+  <div class="intro-title">Sua presença já é o maior presente</div>
+  <p class="intro-text">
+    Mas se desejar nos presentear, escolha um item abaixo e reserve com seu nome.<br>
+    Assim garantimos que cada peça do nosso novo lar chegue com carinho de quem amamos.
+  </p>
+</div>
+
+<!-- ── FILTROS ────────────────────────────────────────────────── -->
+<div class="filters" id="filters">
+  <button class="filter-btn active" data-cat="todos">Todos</button>
+  <button class="filter-btn" data-cat="Cozinha">Cozinha</button>
+  <button class="filter-btn" data-cat="Eletrodomésticos">Eletrodomésticos</button>
+  <button class="filter-btn" data-cat="Quarto">Quarto & Banho</button>
+  <button class="filter-btn" data-cat="Casa">Casa & Organização</button>
+  <button class="filter-btn" data-cat="Decoração">Decoração</button>
+</div>
+
+<!-- ── PROGRESSO ──────────────────────────────────────────────── -->
+<div class="progress-wrap">
+  <p class="progress-label" id="progressLabel">Carregando...</p>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
   </div>
+</div>
 
-  <!-- Modal: cancelar reserva -->
-  <div class="modal-overlay" id="modalCancelar">
-    <div class="modal">
-      <h3>Cancelar reserva</h3>
-      <p id="modalCancelarItemNome" style="font-weight:600;color:#3d3d3d;font-size:15px;"></p>
-      <p>Informe seu nome para confirmar o cancelamento.</p>
-      <input type="text" id="modalNomeCancelar" placeholder="Seu nome completo">
-      <p class="modal-error" id="erroCancelar"></p>
-      <button class="button" id="btnConfirmarCancelamento" style="background:var(--danger);">Cancelar reserva</button>
-      <button onclick="fecharModal('modalCancelar')" style="margin-top:10px;background:none;border:none;color:#8a8a8a;cursor:pointer;font-size:13px;">Voltar</button>
-    </div>
+<!-- ── LISTA ──────────────────────────────────────────────────── -->
+<div class="grid-wrap" id="gridWrap"></div>
+
+<!-- ── MODAL RESERVAR ────────────────────────────────────────── -->
+<div class="overlay" id="overlayReservar">
+  <div class="modal">
+    <div class="modal-ornament">✦</div>
+    <h3>Reservar presente</h3>
+    <p class="modal-item" id="modalReservarItem"></p>
+    <input type="text" id="inputNomeReservar" placeholder="Seu nome completo" autocomplete="off">
+    <p class="modal-error" id="erroReservar"></p>
+    <button class="modal-btn" id="btnReservar">Confirmar reserva</button>
+    <button class="modal-close" onclick="fechar('overlayReservar')">Cancelar</button>
   </div>
+</div>
 
-  <footer>Feito com carinho ✨</footer>
+<!-- ── MODAL CANCELAR ────────────────────────────────────────── -->
+<div class="overlay" id="overlayCancelar">
+  <div class="modal">
+    <div class="modal-ornament">✦</div>
+    <h3>Cancelar reserva</h3>
+    <p class="modal-item" id="modalCancelarItem"></p>
+    <input type="text" id="inputNomeCancelar" placeholder="Seu nome para confirmar" autocomplete="off">
+    <p class="modal-error" id="erroCancelar"></p>
+    <button class="modal-btn danger" id="btnCancelar">Cancelar minha reserva</button>
+    <button class="modal-close" onclick="fechar('overlayCancelar')">Voltar</button>
+  </div>
+</div>
 
-  <script>
-    const API_BASE = '';
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-script">Com amor ✦</div>
+  <p class="footer-text">Pamela &amp; Guilherme · Chá de Casa Nova · Maio 2025</p>
+</footer>
 
-    const presentes = [
-      "Panela","Jogo de panelas","Frigideira","Panela de pressão","Assadeira","Forma de bolo",
-      "Jogo de pratos","Jogo de copos","Jogo de taças","Talheres","Conjunto de facas","Tábua de corte",
-      "Escorredor de louça","Liquidificador","Cafeteira","Sanduicheira","Air fryer","Micro-ondas",
-      "Toalhas de banho","Toalhas de rosto","Lençóis","Edredom","Travesseiros","Cobertor",
-      "Tapete sala","Tapete banheiro","Cortinas","Varal","Balde","Vassoura","Rodo","Pá de lixo",
-      "Ferro de passar","Tábua de passar","Aspirador de pó","Lixeira cozinha","Lixeira banheiro",
-      "Organizadores","Cabides","Cesto de roupa","Kit temperos","Porta temperos","Potes herméticos",
-      "Garrafas térmicas","Jarra","Relógio de parede","Quadros decorativos","Velas decorativas",
-      "Plantas artificiais","Abajur"
-    ];
+<script>
+// ── DADOS ─────────────────────────────────────────────────────
+const categorias = {
+  "Cozinha": [
+    "Panela","Jogo de panelas","Frigideira","Panela de pressão",
+    "Assadeira","Forma de bolo","Jogo de pratos","Jogo de copos",
+    "Jogo de taças","Talheres","Conjunto de facas","Tábua de corte",
+    "Escorredor de louça","Jarra","Garrafas térmicas","Porta temperos",
+    "Potes herméticos","Kit temperos"
+  ],
+  "Eletrodomésticos": [
+    "Liquidificador","Cafeteira","Sanduicheira","Air fryer",
+    "Micro-ondas","Ferro de passar","Aspirador de pó"
+  ],
+  "Quarto": [
+    "Toalhas de banho","Toalhas de rosto","Lençóis","Edredom",
+    "Travesseiros","Cobertor","Tábua de passar"
+  ],
+  "Casa": [
+    "Tapete sala","Tapete banheiro","Cortinas","Varal","Balde",
+    "Vassoura","Rodo","Pá de lixo","Lixeira cozinha","Lixeira banheiro",
+    "Organizadores","Cabides","Cesto de roupa"
+  ],
+  "Decoração": [
+    "Relógio de parede","Quadros decorativos","Velas decorativas",
+    "Plantas artificiais","Abajur"
+  ]
+};
 
-    let reservasAtuais = {};
-    let itemPendente = null;
+// localStorage como "banco" (só front)
+function getReservas() {
+  try { return JSON.parse(localStorage.getItem('cha_reservas') || '{}'); }
+  catch { return {}; }
+}
 
-    // ─── CARREGAR ──────────────────────────────────────────────────────────────
-    async function carregarReservas() {
-      try {
-        const res = await fetch(`${API_BASE}/api/presentes`);
-        reservasAtuais = await res.json();
-      } catch (e) {
-        console.error('Erro ao carregar presentes:', e);
+function salvarReservas(r) {
+  localStorage.setItem('cha_reservas', JSON.stringify(r));
+}
+
+let reservas = getReservas();
+let itemPendente = null;
+let filtroAtivo = 'todos';
+
+// ── RENDER ────────────────────────────────────────────────────
+function render() {
+  const wrap = document.getElementById('gridWrap');
+  wrap.innerHTML = '';
+
+  const todasCats = Object.keys(categorias);
+  const catsFiltradas = filtroAtivo === 'todos' ? todasCats : [filtroAtivo];
+
+  catsFiltradas.forEach(cat => {
+    const items = categorias[cat];
+    const visiveis = items; // mostra todos
+
+    const titulo = document.createElement('h2');
+    titulo.className = 'category-title';
+    titulo.innerText = cat === 'Quarto' ? 'Quarto & Banho' : cat;
+    wrap.appendChild(titulo);
+
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+
+    visiveis.forEach(item => {
+      const quem = reservas[item];
+      const card = document.createElement('div');
+      card.className = 'card' + (quem ? ' reserved' : '');
+
+      const tag = document.createElement('span');
+      tag.className = 'card-category-tag';
+      tag.innerText = cat;
+
+      const nome = document.createElement('div');
+      nome.className = 'card-name';
+      nome.innerText = item;
+
+      card.appendChild(tag);
+      card.appendChild(nome);
+
+      if (quem) {
+        const by = document.createElement('div');
+        by.className = 'card-by';
+        by.innerText = `Reservado por ${quem}`;
+        card.appendChild(by);
+
+        const btnR = document.createElement('button');
+        btnR.className = 'card-btn reserved-btn';
+        btnR.innerText = '✓ Reservado';
+        btnR.disabled = true;
+        card.appendChild(btnR);
+
+        const btnC = document.createElement('button');
+        btnC.className = 'card-btn-cancel';
+        btnC.innerText = 'Cancelar minha reserva';
+        btnC.onclick = () => abrirCancelar(item);
+        card.appendChild(btnC);
+      } else {
+        const btn = document.createElement('button');
+        btn.className = 'card-btn';
+        btn.innerText = 'Presentear';
+        btn.onclick = () => abrirReservar(item);
+        card.appendChild(btn);
       }
-      renderizarLista();
-    }
 
-    // ─── RENDERIZAR ────────────────────────────────────────────────────────────
-    function renderizarLista() {
-      const lista = document.getElementById("lista");
-      lista.innerHTML = '';
-      const totalReservados = Object.keys(reservasAtuais).length;
-      document.getElementById("progress").innerText =
-        `${totalReservados} de ${presentes.length} itens já reservados`;
-
-      presentes.forEach(item => {
-        const quemReservou = reservasAtuais[item];
-
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const badge = document.createElement("span");
-        badge.className = "badge" + (quemReservou ? " taken" : "");
-        badge.innerText = quemReservou ? "Reservado ✓" : "Disponível";
-
-        const nomeEl = document.createElement("div");
-        nomeEl.className = "item-name";
-        nomeEl.innerText = item;
-
-        const info = document.createElement("div");
-        info.className = "reservado-info";
-        info.innerText = quemReservou ? `Por: ${quemReservou}` : '';
-
-        card.appendChild(badge);
-        card.appendChild(nomeEl);
-        card.appendChild(info);
-
-        if (quemReservou) {
-          const btnRes = document.createElement("button");
-          btnRes.className = "button";
-          btnRes.innerText = "Reservado";
-          btnRes.disabled = true;
-          card.appendChild(btnRes);
-
-          const btnCancel = document.createElement("button");
-          btnCancel.className = "button-cancel";
-          btnCancel.innerText = "Cancelar minha reserva";
-          btnCancel.onclick = () => abrirModalCancelar(item);
-          card.appendChild(btnCancel);
-        } else {
-          const btn = document.createElement("button");
-          btn.className = "button";
-          btn.innerText = "Presentear";
-          btn.onclick = () => abrirModalReservar(item);
-          card.appendChild(btn);
-        }
-
-        lista.appendChild(card);
-      });
-    }
-
-    // ─── MODAL RESERVAR ────────────────────────────────────────────────────────
-    function abrirModalReservar(item) {
-      itemPendente = item;
-      document.getElementById('modalItemNome').innerText = item;
-      document.getElementById('modalNome').value = '';
-      document.getElementById('erroReservar').style.display = 'none';
-      document.getElementById('modalReservar').classList.add('active');
-      setTimeout(() => document.getElementById('modalNome').focus(), 100);
-    }
-
-    document.getElementById('btnConfirmarReserva').addEventListener('click', async () => {
-      const nome = document.getElementById('modalNome').value.trim();
-      const erroEl = document.getElementById('erroReservar');
-
-      if (!nome) {
-        erroEl.innerText = 'Por favor, informe seu nome.';
-        erroEl.style.display = 'block';
-        return;
-      }
-
-      const btn = document.getElementById('btnConfirmarReserva');
-      btn.disabled = true;
-      btn.innerText = 'Reservando...';
-
-      try {
-        const res = await fetch(`${API_BASE}/api/presentes`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ item: itemPendente, nome })
-        });
-
-        const data = await res.json();
-
-        if (res.ok) {
-          reservasAtuais[itemPendente] = nome;
-          renderizarLista();
-          fecharModal('modalReservar');
-        } else {
-          erroEl.innerText = data.error === 'Já reservado'
-            ? 'Este presente já foi reservado por outra pessoa.'
-            : 'Erro ao reservar. Tente novamente.';
-          erroEl.style.display = 'block';
-          await carregarReservas();
-        }
-      } catch (e) {
-        erroEl.innerText = 'Erro de conexão com o servidor.';
-        erroEl.style.display = 'block';
-      } finally {
-        btn.disabled = false;
-        btn.innerText = 'Reservar presente';
-      }
+      grid.appendChild(card);
     });
 
-    // ─── MODAL CANCELAR ────────────────────────────────────────────────────────
-    function abrirModalCancelar(item) {
-      itemPendente = item;
-      document.getElementById('modalCancelarItemNome').innerText = item;
-      document.getElementById('modalNomeCancelar').value = '';
-      document.getElementById('erroCancelar').style.display = 'none';
-      document.getElementById('modalCancelar').classList.add('active');
-      setTimeout(() => document.getElementById('modalNomeCancelar').focus(), 100);
-    }
+    wrap.appendChild(grid);
+  });
 
-    document.getElementById('btnConfirmarCancelamento').addEventListener('click', async () => {
-      const nome = document.getElementById('modalNomeCancelar').value.trim();
-      const erroEl = document.getElementById('erroCancelar');
+  atualizarProgresso();
+}
 
-      if (!nome) {
-        erroEl.innerText = 'Por favor, informe seu nome.';
-        erroEl.style.display = 'block';
-        return;
-      }
+function atualizarProgresso() {
+  const total = Object.values(categorias).flat().length;
+  const feitos = Object.keys(reservas).length;
+  const pct = total ? Math.round((feitos / total) * 100) : 0;
 
-      const btn = document.getElementById('btnConfirmarCancelamento');
-      btn.disabled = true;
-      btn.innerText = 'Cancelando...';
+  document.getElementById('progressLabel').innerText =
+    `${feitos} de ${total} itens já reservados`;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
 
-      try {
-        const res = await fetch(`${API_BASE}/api/presentes`, {
-          method: 'DELETE',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ item: itemPendente, nome })
-        });
+// ── FILTROS ───────────────────────────────────────────────────
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filtroAtivo = btn.dataset.cat;
+  render();
+});
 
-        const data = await res.json();
+// ── MODAL RESERVAR ────────────────────────────────────────────
+function abrirReservar(item) {
+  itemPendente = item;
+  document.getElementById('modalReservarItem').innerText = item;
+  document.getElementById('inputNomeReservar').value = '';
+  document.getElementById('erroReservar').style.display = 'none';
+  abrir('overlayReservar');
+  setTimeout(() => document.getElementById('inputNomeReservar').focus(), 120);
+}
 
-        if (res.ok) {
-          delete reservasAtuais[itemPendente];
-          renderizarLista();
-          fecharModal('modalCancelar');
-        } else {
-          erroEl.innerText = data.error === 'Nome não confere'
-            ? 'Nome não confere com quem reservou. Verifique e tente novamente.'
-            : 'Erro ao cancelar. Tente novamente.';
-          erroEl.style.display = 'block';
-        }
-      } catch (e) {
-        erroEl.innerText = 'Erro de conexão com o servidor.';
-        erroEl.style.display = 'block';
-      } finally {
-        btn.disabled = false;
-        btn.innerText = 'Cancelar reserva';
-      }
-    });
+document.getElementById('btnReservar').addEventListener('click', () => {
+  const nome = document.getElementById('inputNomeReservar').value.trim();
+  const erroEl = document.getElementById('erroReservar');
 
-    // ─── FECHAR MODAL ──────────────────────────────────────────────────────────
-    function fecharModal(id) {
-      itemPendente = null;
-      document.getElementById(id).classList.remove('active');
-    }
+  if (!nome) {
+    erroEl.innerText = 'Por favor, informe seu nome.';
+    erroEl.style.display = 'block';
+    return;
+  }
 
-    ['modalReservar', 'modalCancelar'].forEach(id => {
-      document.getElementById(id).addEventListener('click', (e) => {
-        if (e.target === document.getElementById(id)) fecharModal(id);
-      });
-    });
+  reservas = getReservas();
+  if (reservas[itemPendente]) {
+    erroEl.innerText = 'Este item já foi reservado por outra pessoa.';
+    erroEl.style.display = 'block';
+    render();
+    return;
+  }
 
-    // ─── RSVP ──────────────────────────────────────────────────────────────────
-    document.getElementById('btnRsvp').addEventListener('click', async () => {
-      const nome = document.getElementById('nome').value.trim();
-      const presenca = document.getElementById('presenca').value;
+  reservas[itemPendente] = nome;
+  salvarReservas(reservas);
+  render();
+  fechar('overlayReservar');
+});
 
-      if (!nome || !presenca) {
-        alert('Preencha seu nome e selecione uma opção.');
-        return;
-      }
+// ── MODAL CANCELAR ────────────────────────────────────────────
+function abrirCancelar(item) {
+  itemPendente = item;
+  document.getElementById('modalCancelarItem').innerText = item;
+  document.getElementById('inputNomeCancelar').value = '';
+  document.getElementById('erroCancelar').style.display = 'none';
+  abrir('overlayCancelar');
+  setTimeout(() => document.getElementById('inputNomeCancelar').focus(), 120);
+}
 
-      const btn = document.getElementById('btnRsvp');
-      btn.disabled = true;
-      btn.innerText = 'Enviando...';
+document.getElementById('btnCancelar').addEventListener('click', () => {
+  const nome = document.getElementById('inputNomeCancelar').value.trim();
+  const erroEl = document.getElementById('erroCancelar');
 
-      try {
-        const res = await fetch(`${API_BASE}/api/rsvp`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nome, presenca })
-        });
+  if (!nome) {
+    erroEl.innerText = 'Por favor, informe seu nome.';
+    erroEl.style.display = 'block';
+    return;
+  }
 
-        if (res.ok) {
-          document.getElementById('msgRsvp').style.display = 'block';
-          document.getElementById('nome').value = '';
-          document.getElementById('presenca').value = '';
-        } else {
-          alert('Erro ao confirmar presença. Tente novamente.');
-        }
-      } catch (e) {
-        alert('Erro de conexão com o servidor.');
-      } finally {
-        btn.disabled = false;
-        btn.innerText = 'Confirmar';
-      }
-    });
+  reservas = getReservas();
+  const quem = reservas[itemPendente];
 
-    // ─── INIT ──────────────────────────────────────────────────────────────────
-    carregarReservas();
-  </script>
+  if (!quem || quem.toLowerCase() !== nome.toLowerCase()) {
+    erroEl.innerText = 'Nome não confere com quem reservou.';
+    erroEl.style.display = 'block';
+    return;
+  }
 
+  delete reservas[itemPendente];
+  salvarReservas(reservas);
+  render();
+  fechar('overlayCancelar');
+});
+
+// ── HELPERS MODAL ─────────────────────────────────────────────
+function abrir(id) { document.getElementById(id).classList.add('active'); }
+function fechar(id) { itemPendente = null; document.getElementById(id).classList.remove('active'); }
+
+['overlayReservar', 'overlayCancelar'].forEach(id => {
+  document.getElementById(id).addEventListener('click', e => {
+    if (e.target === document.getElementById(id)) fechar(id);
+  });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    fechar('overlayReservar');
+    fechar('overlayCancelar');
+  }
+});
+
+// ── INIT ──────────────────────────────────────────────────────
+render();
+</script>
 </body>
 </html>
